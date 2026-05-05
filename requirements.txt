@@ -1,0 +1,29 @@
+# CommitSense - 전체 의존성
+# Python 3.10+
+
+# ── Ingestion Pipeline ──────────────────────────────────────────────────────
+langchain>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-chroma>=0.1.4
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+torch>=2.0.0
+transformers>=4.40.0
+
+# ── GitHub PR Review Bot ────────────────────────────────────────────────────
+PyGithub>=2.3.0
+python-dotenv>=1.0.0
+
+# ── LLM (리뷰 생성) ────────────────────────────────────────────────────────
+langchain-openai>=0.2.0
+openai>=1.40.0
+
+# ── 멀티 에이전트 오케스트레이션 ─────────────────────────────────────────
+langgraph>=0.2.0
+
+# ── Streamlit UI ────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── Webhook Server ───────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0

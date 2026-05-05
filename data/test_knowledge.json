@@ -1,0 +1,74 @@
+[
+  {
+    "id": "JAVA-TEST-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java 단위 테스트 의무화 표준: 모든 public 메서드는 JUnit 5 기반 단위 테스트가 필수입니다. 테스트 클래스명은 대상 클래스명 + Test로 작성하며(예: OrderServiceTest), 메서드명은 'should_기대결과_when_조건' 패턴으로 작성합니다. 신규 PR 시 테스트 코드가 누락되면 머지를 차단합니다."
+  },
+  {
+    "id": "JAVA-TEST-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java 테스트 커버리지 기준: Service 레이어는 라인 커버리지 80% 이상, 분기 커버리지 70% 이상을 만족해야 합니다. JaCoCo 리포트로 측정하며, CI 파이프라인에서 미달 시 빌드를 실패시킵니다. Controller와 Repository 레이어는 통합 테스트로 보완합니다."
+  },
+  {
+    "id": "JAVA-TEST-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java 경계값(Boundary) 테스트 가이드: 입력값의 경계 케이스(null, 빈 문자열, 0, 음수, 최대값/최소값, 컬렉션의 빈 리스트)를 반드시 테스트해야 합니다. 비즈니스 로직 분기마다 정상 케이스 1개 + 예외 케이스 2개 이상을 작성합니다. @ParameterizedTest로 여러 케이스를 한 번에 검증하는 방식을 권장합니다."
+  },
+  {
+    "id": "JAVA-TEST-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java Mock 사용 가이드: 외부 의존성(DB, 외부 API, 파일 시스템)은 Mockito로 Mocking하여 격리된 단위 테스트를 작성합니다. when().thenReturn() 패턴을 사용하며, verify()로 메서드 호출 횟수와 인자를 검증합니다. 단, 도메인 객체나 단순 DTO는 Mock 대신 실제 객체를 사용하는 것을 권장합니다."
+  },
+  {
+    "id": "JAVA-TEST-005",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java 테스트 구조 표준 (Given-When-Then): 모든 테스트 메서드는 Given(준비) - When(실행) - Then(검증) 구조로 작성합니다. 각 단계를 주석이나 빈 줄로 구분하여 가독성을 높입니다. AssertJ의 assertThat() API를 사용하여 가독성 있는 검증을 수행합니다. (예: assertThat(result).isEqualTo(expected))"
+  },
+  {
+    "id": "JAVA-TEST-006",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Java 테스트 픽스처(Fixture) 관리: 테스트 데이터 생성 로직이 반복될 경우 Test Fixture 빌더 클래스(예: OrderFixture.builder().build())를 만들어 재사용성을 높입니다. @BeforeEach에서 공통 셋업을 처리하되, 각 테스트가 독립적으로 실행될 수 있도록 상태 격리를 보장해야 합니다."
+  },
+  {
+    "id": "PROC-TEST-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "proC",
+    "category": "테스트",
+    "depends_on": [],
+    "content": "Pro*C 단위 테스트 표준: Pro*C 모듈도 사내 자체 테스트 프레임워크(LegacyUnitTest)를 사용하여 단위 테스트를 작성합니다. EXEC SQL을 포함한 함수는 테스트 DB에 대한 통합 테스트로 검증하며, 비즈니스 로직만 있는 함수는 단순 함수 호출 테스트로 분리하여 작성합니다."
+  },
+  {
+    "id": "JAVA-TEST-ISSUE-001",
+    "source_type": "jira",
+    "status": "legacy",
+    "language": "java",
+    "category": "테스트",
+    "depends_on": ["UserService"],
+    "content": "2022년 회원 가입 로직 회귀 버그: 비밀번호 검증 로직 수정 후 단위 테스트를 추가하지 않아 운영 배포 시 모든 신규 가입자가 가입 실패하는 장애 발생. 원인: 분기 로직 수정 후 기존 테스트만 통과 확인, 신규 분기에 대한 테스트 누락. 교훈: 코드 변경 시 변경된 분기에 대한 테스트 필수 추가."
+  }
+]

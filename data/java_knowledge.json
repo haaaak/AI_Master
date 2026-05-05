@@ -1,0 +1,290 @@
+[
+  {
+    "id": "JAVA-STYLE-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java 클래스 명명 규칙: 클래스명은 UpperCamelCase(PascalCase)를 사용합니다. 예: OrderService, UserRepository. 약어는 전체를 대문자로 쓰지 않고 첫 글자만 대문자로 씁니다. (예: HttpRequest, XmlParser — HHTTPRequest, XMLParser 금지)"
+  },
+  {
+    "id": "JAVA-STYLE-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java 메서드 및 변수 명명 규칙: 메서드명과 변수명은 lowerCamelCase를 사용합니다. 예: getUserById(), orderAmount. boolean 반환 메서드는 is/has/can 접두사를 사용합니다. (예: isActive(), hasPermission())"
+  },
+  {
+    "id": "JAVA-STYLE-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java 상수 명명 규칙: static final 상수는 SCREAMING_SNAKE_CASE를 사용합니다. (예: MAX_RETRY_COUNT, DEFAULT_TIMEOUT_MS). 매직 넘버를 코드에 직접 사용하지 말고 반드시 상수로 선언하여 사용하세요."
+  },
+  {
+    "id": "JAVA-STYLE-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java 메서드 길이 제한: 단일 메서드는 50줄을 초과하지 않도록 합니다. 메서드가 길어지면 기능 단위로 private 메서드로 분리하세요. 하나의 메서드는 하나의 책임만 가져야 합니다(단일 책임 원칙)."
+  },
+  {
+    "id": "JAVA-STYLE-005",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java Javadoc 주석 표준: public 클래스와 public/protected 메서드에는 반드시 Javadoc 주석을 작성합니다. @param, @return, @throws 태그를 포함해야 하며, 관련 Jira 티켓 번호를 @see 태그로 명시합니다."
+  },
+  {
+    "id": "JAVA-STYLE-006",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java import 정렬 규칙: import 문은 static import → java.* → javax.* → org.* → com.* → 사내 패키지 순으로 그룹화하고, 그룹 간 빈 줄로 구분합니다. 와일드카드 import(import com.example.*)는 사용하지 않습니다."
+  },
+  {
+    "id": "JAVA-STYLE-007",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "코딩스타일",
+    "depends_on": [],
+    "content": "Java 들여쓰기 및 줄 길이: 들여쓰기는 공백 4칸을 사용합니다(탭 금지). 한 줄의 최대 길이는 120자를 초과하지 않도록 합니다. 메서드 체이닝이 길어질 경우 각 메서드 호출을 별도 줄에 작성하세요."
+  },
+  {
+    "id": "JAVA-EXCEPTION-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "예외처리",
+    "depends_on": [],
+    "content": "Java 예외 처리 기본 원칙: catch 블록에서 예외를 무시(empty catch)하는 것을 금지합니다. 최소한 로그를 남겨야 하며, 처리할 수 없는 예외는 반드시 상위로 전파(rethrow)하세요. catch(Exception e) {}와 같은 빈 catch 블록은 코드 리뷰에서 즉시 반려됩니다."
+  },
+  {
+    "id": "JAVA-EXCEPTION-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "예외처리",
+    "depends_on": [],
+    "content": "Java try-with-resources 사용 의무화: InputStream, Connection, ResultSet 등 Closeable 인터페이스를 구현한 리소스는 반드시 try-with-resources 구문을 사용하여 자동으로 닫히도록 해야 합니다. 수동 finally 블록의 close() 호출 방식은 지양합니다."
+  },
+  {
+    "id": "JAVA-EXCEPTION-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "예외처리",
+    "depends_on": [],
+    "content": "Java 사용자 정의 예외 클래스 규칙: 사내 비즈니스 예외는 RuntimeException을 상속하는 커스텀 예외 클래스를 사용합니다. 예외 클래스명은 반드시 Exception으로 끝나야 하며(예: OrderNotFoundException), 에러 코드(errorCode)와 메시지를 포함해야 합니다."
+  },
+  {
+    "id": "JAVA-EXCEPTION-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "예외처리",
+    "depends_on": [],
+    "content": "Java 예외 로깅 표준: 예외 발생 시 System.out.println() 사용을 금지합니다. 반드시 SLF4J Logger를 통해 log.error(\"메시지\", e) 형태로 기록해야 합니다. 로그 레벨은 비즈니스 예외는 WARN, 시스템 오류는 ERROR로 구분합니다."
+  },
+  {
+    "id": "JAVA-DB-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "DB/JDBC",
+    "depends_on": [],
+    "content": "Java JDBC PreparedStatement 사용 의무화: SQL 쿼리에 사용자 입력값을 포함할 때는 반드시 PreparedStatement를 사용해야 합니다. Statement에 문자열을 직접 연결하는 방식(Statement + \"'\" + userId + \"'\")은 SQL Injection 취약점을 유발하므로 금지합니다."
+  },
+  {
+    "id": "JAVA-DB-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "DB/JDBC",
+    "depends_on": ["ConnectionPoolModule"],
+    "content": "Java Connection Pool 사용 표준: 매 요청마다 DriverManager.getConnection()으로 신규 Connection을 생성하는 것을 금지합니다. 반드시 HikariCP 또는 사내 표준 Connection Pool을 통해 Connection을 획득해야 합니다. 사용 후에는 반드시 connection.close()를 호출하여 풀에 반납하세요."
+  },
+  {
+    "id": "JAVA-DB-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "DB/JDBC",
+    "depends_on": [],
+    "content": "Java MyBatis/JPA N+1 쿼리 방지: 연관 엔티티를 조회할 때 발생하는 N+1 쿼리 문제에 주의하세요. JPA 사용 시 @EntityGraph 또는 fetch join을 활용하고, MyBatis 사용 시 resultMap의 collection/association을 활용하여 단일 쿼리로 처리합니다."
+  },
+  {
+    "id": "JAVA-DB-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "DB/JDBC",
+    "depends_on": [],
+    "content": "Java 트랜잭션 경계 설정 규칙: @Transactional 어노테이션은 Service 레이어에만 선언합니다. Repository/DAO 레이어에 @Transactional을 남용하지 마세요. 읽기 전용 메서드에는 @Transactional(readOnly = true)를 명시하여 성능을 최적화합니다."
+  },
+  {
+    "id": "JAVA-DB-005",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "DB/JDBC",
+    "depends_on": [],
+    "content": "Java 대용량 데이터 처리 표준: 10만 건 이상의 데이터를 조회할 때는 전체를 메모리에 로드하지 말고, Pagination(페이징) 또는 Cursor/Stream 방식으로 처리합니다. JdbcTemplate.queryForList() 대신 RowCallbackHandler를 활용하여 메모리 효율을 높이세요."
+  },
+  {
+    "id": "JAVA-PERF-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "성능",
+    "depends_on": [],
+    "content": "Java String 연결 성능 가이드: 반복문 내에서 String + 연산자로 문자열을 연결하는 것을 금지합니다. 반드시 StringBuilder를 사용하세요. 단순 2~3개 연결은 허용되나, 루프 내 연결은 반드시 StringBuilder.append()를 사용합니다."
+  },
+  {
+    "id": "JAVA-PERF-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "성능",
+    "depends_on": [],
+    "content": "Java 컬렉션 초기 용량 설정: ArrayList, HashMap 등을 생성할 때 예상 데이터 크기를 알고 있다면 초기 용량을 지정하세요. (예: new ArrayList<>(1000), new HashMap<>(128)). 기본 용량에서 시작하면 내부 배열 재할당(resize)이 반복되어 성능이 저하됩니다."
+  },
+  {
+    "id": "JAVA-PERF-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "성능",
+    "depends_on": [],
+    "content": "Java Stream API 사용 주의사항: 소량 데이터(100건 미만)에 parallelStream()을 사용하면 스레드 생성 오버헤드로 오히려 성능이 저하됩니다. parallelStream()은 CPU 집약적 연산과 대용량 데이터에만 사용하고, 일반적인 경우는 stream()을 사용합니다."
+  },
+  {
+    "id": "JAVA-PERF-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "성능",
+    "depends_on": [],
+    "content": "Java 불필요한 객체 생성 방지: 루프 내에서 반복적으로 동일한 객체를 생성하지 마세요. SimpleDateFormat, Pattern.compile() 등 생성 비용이 큰 객체는 static 필드로 한 번만 초기화하여 재사용합니다. (SimpleDateFormat은 thread-safe하지 않으므로 ThreadLocal 사용 권장)"
+  },
+  {
+    "id": "JAVA-PERF-005",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "성능",
+    "depends_on": [],
+    "content": "Java 로컬 캐시 활용 가이드: 동일한 DB 조회가 단일 요청 내에서 반복될 경우, 메서드 레벨 또는 요청 범위 캐시를 활용하세요. Spring의 @Cacheable이나 Caffeine Cache 적용 전, 먼저 로컬 Map으로 단순 메모이제이션 패턴을 적용하는 것을 검토합니다."
+  },
+  {
+    "id": "JAVA-SECURITY-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "보안",
+    "depends_on": [],
+    "content": "Java 하드코딩 자격증명 금지: 소스코드에 DB 패스워드, API 키, JWT Secret 등을 직접 작성하는 것을 엄격히 금지합니다. 반드시 환경변수(System.getenv()), 외부 설정 파일(application.properties), 또는 사내 Vault 시스템을 통해 런타임에 주입받아야 합니다."
+  },
+  {
+    "id": "JAVA-SECURITY-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "보안",
+    "depends_on": [],
+    "content": "Java XSS 방어 가이드: 사용자 입력값을 HTML 응답에 포함할 때는 반드시 이스케이프 처리를 해야 합니다. Spring의 HtmlUtils.htmlEscape() 또는 OWASP Java Encoder를 사용하세요. Thymeleaf를 사용하는 경우 th:text는 자동 이스케이프되지만, th:utext는 Raw HTML을 출력하므로 신뢰된 데이터만 사용합니다."
+  },
+  {
+    "id": "JAVA-SECURITY-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "보안",
+    "depends_on": [],
+    "content": "Java 직렬화(Serialization) 보안: Java 직렬화 기능(ObjectInputStream)을 네트워크 통신에 사용하는 것을 금지합니다. 역직렬화 취약점(Deserialization Attack)의 위험이 있습니다. 데이터 전송에는 JSON(Jackson, Gson) 또는 Protobuf를 사용하세요."
+  },
+  {
+    "id": "JAVA-SECURITY-004",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "보안",
+    "depends_on": ["AuthModule"],
+    "content": "Java 패스워드 저장 표준: 사용자 패스워드를 평문이나 MD5/SHA-1로 저장하는 것을 금지합니다. 반드시 BCrypt 또는 Argon2와 같은 단방향 해시 함수를 사용하여 저장해야 합니다. Spring Security의 BCryptPasswordEncoder 사용을 권장합니다."
+  },
+  {
+    "id": "JAVA-CONCURRENCY-001",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "동시성",
+    "depends_on": [],
+    "content": "Java 동시성 - 공유 상태 관리: 멀티스레드 환경에서 공유되는 가변 상태(mutable state)는 반드시 동기화 처리해야 합니다. synchronized 키워드, ReentrantLock, 또는 Atomic 클래스(AtomicInteger, AtomicReference)를 상황에 맞게 사용하세요. 가능한 불변 객체(Immutable Object)를 사용하는 설계를 지향합니다."
+  },
+  {
+    "id": "JAVA-CONCURRENCY-002",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "동시성",
+    "depends_on": [],
+    "content": "Java ThreadLocal 사용 주의사항: ThreadLocal을 사용한 후에는 반드시 remove()를 호출하여 값을 제거해야 합니다. 스레드 풀 환경에서 ThreadLocal을 제거하지 않으면 이전 요청의 데이터가 다음 요청에 노출되는 심각한 버그가 발생합니다. try-finally 블록으로 항상 remove()를 보장하세요."
+  },
+  {
+    "id": "JAVA-CONCURRENCY-003",
+    "source_type": "confluence",
+    "status": "verified",
+    "language": "java",
+    "category": "동시성",
+    "depends_on": [],
+    "content": "Java ExecutorService 관리 규칙: 스레드를 직접 new Thread()로 생성하는 것을 금지합니다. 반드시 ExecutorService를 사용하고, 애플리케이션 종료 시 shutdown() 및 awaitTermination()을 호출하여 graceful shutdown을 보장해야 합니다. 스레드 풀 크기는 CPU 코어 수와 작업 특성에 맞게 설정합니다."
+  },
+  {
+    "id": "JAVA-ISSUE-2021-OOM",
+    "source_type": "jira",
+    "status": "legacy",
+    "language": "java",
+    "category": "장애이력",
+    "depends_on": ["ReportGenerationService"],
+    "content": "2021년 보고서 생성 서비스 OOM(OutOfMemoryError) 장애: 대용량 Excel 파일 생성 시 전체 데이터를 List에 담아 메모리에 로드하다가 Heap 공간 부족으로 서비스 중단. 해결책: Apache POI의 SXSSFWorkbook(스트리밍 방식)으로 교체하여 일정량씩만 메모리에 유지하도록 변경. 대용량 파일 처리 시 반드시 스트리밍 API를 사용할 것."
+  },
+  {
+    "id": "JAVA-ISSUE-2022-CONN",
+    "source_type": "jira",
+    "status": "legacy",
+    "language": "java",
+    "category": "장애이력",
+    "depends_on": ["ConnectionPoolModule", "OrderBatchService"],
+    "content": "2022년 주문 배치 Connection Pool 고갈 장애: 배치 처리 중 예외 발생 시 Connection이 풀에 반납되지 않아 Connection Pool 고갈(Connection timeout) 발생. 원인: try-catch에서 connection.close()가 누락됨. 해결책: try-with-resources 구문으로 변경하여 예외 발생 시에도 자동으로 반납되도록 수정. 모든 Connection은 try-with-resources로 관리할 것."
+  },
+  {
+    "id": "JAVA-ISSUE-2023-NPE",
+    "source_type": "jira",
+    "status": "legacy",
+    "language": "java",
+    "category": "장애이력",
+    "depends_on": ["UserProfileService"],
+    "content": "2023년 사용자 프로필 서비스 NullPointerException 장애: 외부 API 응답의 Optional 필드를 null 체크 없이 접근하여 NPE 발생 및 서비스 오류. 해결책: Optional<T>을 활용하거나 Objects.requireNonNullElse()를 사용하여 방어 코드 추가. API 응답 DTO의 모든 필드는 null 가능성을 고려한 방어적 처리를 의무화함."
+  },
+  {
+    "id": "JAVA-ISSUE-2023-DEADLOCK",
+    "source_type": "jira",
+    "status": "legacy",
+    "language": "java",
+    "category": "장애이력",
+    "depends_on": ["PaymentService", "InventoryService"],
+    "content": "2023년 결제-재고 서비스 Deadlock 장애: 결제 서비스와 재고 서비스가 서로 다른 순서로 Lock을 획득하여 Deadlock 발생. 해결책: 잠금 획득 순서를 항상 동일하게 유지(결제 Lock → 재고 Lock 순서 통일). 분산 환경에서는 Redis 기반 분산 락 사용. 여러 리소스에 동시에 Lock이 필요한 경우 반드시 순서를 문서화하고 팀 전체가 준수해야 함."
+  }
+]
